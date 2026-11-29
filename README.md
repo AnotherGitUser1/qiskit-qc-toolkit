@@ -6,10 +6,10 @@ Diatomic intermediates of the hydrogen evolution reaction (HER) and the oxygen e
 
 ![Bond dissociation curve of hydrogen](project_results/H2_dissociation_QC.png)
 
-The Hartree-Fock reference was plotted in green here for comparison. We get a nice and clean curve with the quantum computed result (QC) while the green curve drifts at high distances which is very unnatural. This is an expected result. The Restricted Hartree Fock formalism can't deal with the electron pair splitting and it assumes H+ and H- form. The Qiskit result deals with this properly.
+The Hartree-Fock reference was plotted in green here for comparison. We get a nice and clean curve with the quantum computed result (QC) while the green curve drifts at high distances which is very unnatural. This is an expected result. The Restricted Hartree Fock formalism can't deal with the electron pair splitting and it assumes H+ and H- form. The Qiskit result deals with this properly on the other hand.
 
 # Geometry optimization
-Finding ionic ground states is one of the most common tasks in computational chemistry and finding it requires repeteadly solving the electronic structure problem while optimizing atom positions. If we wrap the QC solver into an optimization algorithm like the BFGS from ASE we can use Qiskit to optimize atomic structures instead of using classical methods like DFT, HF etc.
+Finding ionic ground states is one of the most common tasks in computational chemistry and finding it requires repeteadly solving the electronic structure problem while optimizing atomic positions. If we wrap the QC solver into an optimization algorithm like the BFGS from ASE we can use Qiskit to optimize atomic structures instead of using classical methods like DFT, HF etc.
 ![Geometry optimization of hydrogen](project_results/H2_optimization_comparison.png)
 
 The input was in an unrelaxaed state on purpose where the H-H bond was stretched to 1.0 Å. After applying the the optimizer we get a relaxed bond length of 0.74 Å which is exactly the experimental resul! (We are off on the third decimal slightly)
