@@ -16,4 +16,13 @@ The input was in an unrelaxed state on purpose where the H-H bond was stretched 
 
 # Molecular dynamics
 Since the geometry optimization scheme in this toolkit already requests forces from the QC solver we can also use that for molecular dynamics (MD)! We simulate the hydrogen molecule for a time of 50 fs now by letting the QC solver handle the requests from ASE's MD engine. We get a lovely animation from this.
+
 ![Molecular dynamics simulation of H2](project_results/H2_MD.gif)
+
+Molecular dynamics is expensive in terms of computational power. Simulations with a meaningful length need millions of electronic ground state calculations. To overcome this limit machine learning force fields have become a popular tool recently. A MACE GNN model was trained on energies and forces provided by the QC solver and then employed on our hydrogen model system. Only ten data points were enough training material for the result below. They were chosen from the MD trajectory we created earlier by extracting a set that maximizes the varitety in bond lengths.
+
+![Comparison between Qiskit and MLFF energy predictions during MD](project_results/H2_MLFF_vs_QC.png)
+
+It is actually quite difficult to spot the red QC reference below the green MLFF line since the agreement is excellent here. The MLFF drove the simulation and at each step a QC calculation was done for comparison. The hydrogen molecule is obviously a very simple system that is easy to fit but the concept seems promising. Current quantum computers struggle with large chemical systems. MLFFs can be trained on smaller systems and extrapolate to large scales paving a way around this issue. They also run very fast, too!
+
+# Try it yourself!
