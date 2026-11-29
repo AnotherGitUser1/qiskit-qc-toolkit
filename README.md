@@ -2,6 +2,11 @@
 This toolkit allows the simple application of qubit-based electronic struture simulation on classical quantum chemistry problems like bond dissociation curves, geometry optimizations and molecular dynamics simulations by interfacing Qiskit and the Atomic Simulation Environment (ASE) with each other. A demonstration of a MACE machine learning force field (MLFF) trained on energies and forces provided by Qiskit is also shown as an example here as a proof of concept.
 
 # Bond dissociation
-Diatomic intermediates of the hydrogen evolution reaction(HER) and the oxygen evolution reaction (OER) are used here for demonstration. They are highly relevant in the field of fuel cells and eletrocatalysis but allow the code to be executed on a classical computer due to their low electron count. Simulating the oxygen molecule can cause a crash if your machine lacks sufficient RAM or take quite long since it has a total of 16 electrons which can be considered a lot in this case. 
+Diatomic intermediates of the hydrogen evolution reaction (HER) and the oxygen evolution reaction (OER) are used here for demonstration. They are highly relevant in the field of fuel cells and eletrocatalysis but allow the code to be executed on a classical computer due to their low electron count. Simulating the oxygen molecule can cause a crash if your machine lacks sufficient RAM or take quite long since it has a total of 16 electrons which can be considered a lot in this case. Now let us have a look at the hydrogen dissociation!
 
-![Bond dissociation curve of hydrogen](project_results/H2_dissociation.png)
+![Bond dissociation curve of hydrogen](project_results/H2_dissociation_QC.png)
+
+The Hartree-Fock reference was plotted in green here for comparison. We get a nice and clean with the quantum computed result (QC) while the green curve drifts at high distances which is very unnatural. This is an expected result. The Restricted Hartree Fock formalism can't deal with the electron pair splitting and it assumes H+ and H- form. The Qiskit result deals with this properly.
+
+# Geometry optimization
+Finding ionic ground states is one of the most common tasks in computational chemistry and finding it requires repeteadly solving the electronic structure problem while optimizing atom positions. If we wrap the QC solver into an optimization algorithm like the BFGS from ASE we can use Qiskit to optimize atomic structures instead of using classical methods like DFT, HF etc.
