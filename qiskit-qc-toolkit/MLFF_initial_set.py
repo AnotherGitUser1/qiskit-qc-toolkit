@@ -4,7 +4,7 @@ from ase.io import read, write
 import numpy as np
 
 # We take 10 samples from our QC MD trajectory
-all_atoms = read(filename="project_results/H2_MD.xyz", format='extxyz', index=':')
+all_atoms = read(filename="../project_results/H2_MD.xyz", format='extxyz', index=':')
 
 total_samples = 10
 

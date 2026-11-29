@@ -1,10 +1,3 @@
-# Qiskit modules
-from qiskit_nature.units import DistanceUnit
-from qiskit_nature.second_q.algorithms import GroundStateEigensolver
-from qiskit_nature.second_q.mappers import ParityMapper
-from qiskit_nature.second_q.drivers import PySCFDriver
-from qiskit_algorithms import NumPyMinimumEigensolver
-from qiskit_nature.second_q.transformers import FreezeCoreTransformer
 # ASE modules
 from ase.io import read, write
 # Matplotlib
@@ -57,7 +50,7 @@ for distance in tqdm(distances):
    atoms_frag_2.center(about=(distances[n], 0, 0))
    atoms_combined = atoms_frag_1 + atoms_frag_2
    write(images = atoms_combined, filename="dissociation.xyz", format="xyz", append=True)
-   # We get out QC energy now
+   # We get out QC energy with out custom Qiskit module now
    # We also calculate the HF energy for comparison
    atoms_combined.calc = QCSolver(basis='sto3g', charge=0, spin=0)
    energies_QC[n] = atoms_combined.get_potential_energy()
