@@ -10,3 +10,10 @@ The Hartree-Fock reference was plotted in green here for comparison. We get a ni
 
 # Geometry optimization
 Finding ionic ground states is one of the most common tasks in computational chemistry and finding it requires repeteadly solving the electronic structure problem while optimizing atom positions. If we wrap the QC solver into an optimization algorithm like the BFGS from ASE we can use Qiskit to optimize atomic structures instead of using classical methods like DFT, HF etc.
+![Geometry optimization of hydrogen](project_results/H2_optimization_comparison.png)
+
+The input was in an unrelaxaed state on purpose where the H-H bond was stretched to 1.0 Å. After applying the the optimizer we get a relaxed bond length of 0.74 Å which is exactly the experimental resul! (We are off on the third decimal slightly)
+
+# Molecular dynamics
+Since the geometry optimization scheme in this toolkit already requests forces from the QC solver we can also use that for molecular dynamics (MD)! We simulate the hydrogen molecule for a time of 50 fs now by letting the QC solver handle the requests from ASE's MD engine. We get a lovely animation from this.
+![Molecular dynamics simulation of H2](project_results/H2_MD.png)
