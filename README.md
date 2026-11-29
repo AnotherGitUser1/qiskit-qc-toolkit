@@ -16,4 +16,4 @@ The input was in an unrelaxaed state on purpose where the H-H bond was stretched
 
 # Molecular dynamics
 Since the geometry optimization scheme in this toolkit already requests forces from the QC solver we can also use that for molecular dynamics (MD)! We simulate the hydrogen molecule for a time of 50 fs now by letting the QC solver handle the requests from ASE's MD engine. We get a lovely animation from this.
-![Molecular dynamics simulation of H2](project_results/H2_MD.png)
+![Molecular dynamics simulation of H2](project_results/H2_MD.gif)
