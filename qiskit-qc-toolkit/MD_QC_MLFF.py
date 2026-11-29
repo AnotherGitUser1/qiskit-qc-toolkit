@@ -17,8 +17,8 @@ import os
 
 # Remove old trajectory
 # Otherwise the code will just append the current run to the old one
-if (os.path.isfile("H2.xyz")):
-    os.remove("H2.xyz")
+if (os.path.isfile("MD.xyz")):
+    os.remove("MD.xyz")
 
 # MD settings
 dt= 0.5 # fs
@@ -27,8 +27,8 @@ steps = 100
 
 # Read input and set initial velocities
 # We use our MACE model as MD driver this time
-atoms = read(filename="project_results/H2_optimized.xyz", format='xyz')
-calc_MACE = MACECalculator(model_paths = ["model/H2.model"], device='cuda', default_dtype='float32')
+atoms = read(filename="../project_results/H2_optimized.xyz", format='xyz')
+calc_MACE = MACECalculator(model_paths = ["../model/H2.model"], device='cuda', default_dtype='float32')
 atoms.calc = calc_MACE
 
 MaxwellBoltzmannDistribution(atoms, temperature_K=T)
@@ -40,7 +40,7 @@ energy_QC = []
 
 def log():
 
-    write(images=atoms, filename="H2.xyz", format="extxyz", append=True, columns=['symbols', 'positions', 'momenta', 'forces'])
+    write(images=atoms, filename="MD.xyz", format="extxyz", append=True, columns=['symbols', 'positions', 'momenta', 'forces'])
     energy_MLFF.append(atoms.get_potential_energy())
     #We check our calculation with the QC Solver at each step
     atoms.calc = QCSolver(basis='sto3g', charge=0, spin=0)

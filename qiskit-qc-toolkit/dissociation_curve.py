@@ -5,15 +5,38 @@ from qiskit_nature.second_q.mappers import ParityMapper
 from qiskit_nature.second_q.drivers import PySCFDriver
 from qiskit_algorithms import NumPyMinimumEigensolver
 from qiskit_nature.second_q.transformers import FreezeCoreTransformer
+# ASE modules
+from ase.io import read, write
 # Matplotlib
 from matplotlib import pyplot as plt
+# Our custom modules
+from QC_solver import QCSolver
+from HF_solver import HFSolver
 # Numpy
 import numpy as np
 # Other
 from tqdm import tqdm
+import os
+
+# Delete old outputs to avoid appending multiple simulations together in the output
+if (os.path.isfile("dissociation.xyz")):
+
+    os.remove("dissociation.xyz")
+
+# Any ASE compatible structure file will work
+atoms = read(filename="../xyz_input/H2.xyz", format='xyz')
+
+# The atom indices of the fragments that will be broken apart
+# For diatomic molecules this is always '0' and '1'
+# You can create dissociation curves for any molecule though in this way
+fragment_1 = [0]
+fragment_2 = [1]
+
+atoms_frag_1 = atoms[[atom.index for atom in atoms if atom.index in fragment_1]]
+atoms_frag_2 = atoms[[atom.index for atom in atoms if atom.index in fragment_2]]
 
 # We set up the range of bond lengths to explore here
-distances = np.linspace(0.7, 2.5, 20)
+distances = np.linspace(0.5, 2.5, 20)
 energies_QC = np.zeros((len(distances)))
 energies_HF = np.zeros((len(distances)))
 
@@ -25,33 +48,22 @@ n = 0
 print("Ground states found:")
 for distance in tqdm(distances):
 
-    # Set up atom types/spin/charge according to problem at hand
-    driver = PySCFDriver(
-       atom='O 0 0 0; H 0 0 ' + str(distances[n]),
-       basis='sto3g',
-       charge=0,
-       spin=1,
-       unit=DistanceUnit.ANGSTROM,
-       )
+   # First move our fragments according to the pre-defined list
+   # We use the center of positions as reference here
+   # Fragment 1 is set up at the origin of the coordinate system
+   # Fragment 2 is moved away relative to that 
 
-    problem = driver.run()
-
-    # Even O2 or OOH* are too demanding for a consumer machine without any simplifications
-    # We freeze core electrons to save some qubits
-    transformer = FreezeCoreTransformer()
-    problem = transformer.transform(problem)
-    
-    # We get our HF and QC energies here
-    energies_HF[n] = problem.reference_energy * 27.2114
-
-    solver = GroundStateEigensolver(
-       ParityMapper(),
-       NumPyMinimumEigensolver(),
-    )
-
-    result = solver.solve(problem)
-    energies_QC[n] = result.total_energies[0] * 27.2114
-    n = n + 1
+   atoms_frag_1.center(about=(0, 0, 0))
+   atoms_frag_2.center(about=(distances[n], 0, 0))
+   atoms_combined = atoms_frag_1 + atoms_frag_2
+   write(images = atoms_combined, filename="dissociation.xyz", format="xyz", append=True)
+   # We get out QC energy now
+   # We also calculate the HF energy for comparison
+   atoms_combined.calc = QCSolver(basis='sto3g', charge=0, spin=0)
+   energies_QC[n] = atoms_combined.get_potential_energy()
+   atoms_combined.calc = HFSolver(basis='sto3g', charge=0, spin=0)
+   energies_HF[n] = atoms_combined.get_potential_energy()
+   n = n + 1
 
 # Let's find the dissociation energy
 E_ground_state = np.min(energies_QC)
@@ -65,6 +77,4 @@ plt.plot(distances, energies_HF, color='g', marker='D', label='HF')
 plt.legend()
 plt.xlabel("Distance[Å]")
 plt.ylabel("Total energy[eV]")
-plt.hlines(E_ground_state, distances[0], distances[len(distances) - 1], linestyles='--', color='black')
-plt.hlines(E_dissociated, distances[0], distances[len(distances) - 1], linestyles='--', color='black')
 plt.savefig("OH_dissociation_QC.png", dpi=300)

@@ -5,7 +5,7 @@ from ase.optimize import BFGS
 from QC_solver import QCSolver
 
 # Read the distorted input structure
-atoms = read(filename="xyz_input/H2.xyz", format='xyz')
+atoms = read(filename="../xyz_input/H2.xyz", format='xyz')
 
 # Our QC calculator needs a basis, the total charge and total spin
 atoms.calc = QCSolver(basis='sto3g', charge=0, spin=0)

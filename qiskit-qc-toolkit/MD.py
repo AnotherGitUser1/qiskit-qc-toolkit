@@ -11,9 +11,9 @@ import os
 
 # Remove old trajectory
 # Otherwise the code will just append the current run to the old one
-if (os.path.isfile("H2.xyz")):
+if (os.path.isfile("MD.xyz")):
 
-    os.remove("H2.xyz")
+    os.remove("MD.xyz")
 
 # MD settings
 dt= 0.5 # fs
@@ -21,7 +21,7 @@ T = 300 # K
 steps = 100
 
 # Read input and set initial velocities
-atoms = read(filename="project_results/H2_optimized.xyz", format='xyz')
+atoms = read(filename="../project_results/H2_optimized.xyz", format='xyz')
 atoms.calc = QCSolver(basis='sto3g', charge=0, spin=0)
 
 MaxwellBoltzmannDistribution(atoms, temperature_K=T)
@@ -30,7 +30,7 @@ ZeroRotation(atoms)
 
 def log():
 
-    write(images=atoms, filename="H2.xyz", format="extxyz", append=True, columns=['symbols', 'positions', 'momenta', 'forces'])
+    write(images=atoms, filename="MD.xyz", format="extxyz", append=True, columns=['symbols', 'positions', 'momenta', 'forces'])
     pbar.update(1)
 
 
