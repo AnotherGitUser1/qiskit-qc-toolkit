@@ -36,16 +36,20 @@ in your console. This will take care of the dependencies.
 Go into the qiskit-qc-toolkit folder. You can execute the bond dissociation, geometry optimization, MD and MLFF test in an abitrary order if you like.
 
 Executing dissociation_curve.py will create the following files:
+
 dissociation.xyz (All structures along the defined bond lengths)
 H2_dissociation_QC.png (The graph showing the HF and QC bond dissociation curve)
 
 Executing the geo_opt.py will create:
+
 optimized.xyz (The optimized structure file)
 
 Executing MD.xyz will create:
+
 MD.xyz (The trajectory file)
 
 Executing the MD_QC_MLFF.py creates:
+
 MD.xyz (The MLFF drive trajectory file)
 MLFF_vs_QC.png (The graph that compares the energy of MLFF and QC across time)
 
