@@ -112,7 +112,7 @@ class QCSolver(Calculator):
                 NumPyMinimumEigensolver(),
                 )
 
-                # Get total energy of +dx displacement
+                # Get total energy of -dx displacement
                 result = solver.solve(problem)
                 energy_minus_dx = result.total_energies[0] * 27.2114                  
 
