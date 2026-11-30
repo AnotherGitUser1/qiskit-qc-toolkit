@@ -23,7 +23,7 @@ Molecular dynamics is expensive in terms of computational power. Simulations wit
 
 ![Comparison between Qiskit and MLFF energy predictions during MD](project_results/H2_MLFF_vs_QC.png)
 
-It is actually quite difficult to spot the red QC reference below the green MLFF line since the agreement is excellent here. The MLFF drove the simulation and at each step a QC calculation was done for comparison. The hydrogen molecule is obviously a very simple system that is easy to fit but the concept seems promising. Current quantum computers struggle with large chemical systems. MLFFs can be trained on smaller systems and extrapolate to large scales paving a way around this issue. Good active learning strategies will be essential to make this work for larger systems. Luckily, a lot has been developed for training on DFT data already.
+It is actually quite difficult to spot the red QC reference below the green MLFF line since the agreement is excellent here. The MLFF drove the simulation and at each step a Qiskit Eigensolver calculation was done for comparison. The hydrogen molecule is obviously a very simple system that is easy to fit but the concept seems promising. Current quantum computers struggle with large chemical systems. MLFFs can be trained on smaller systems and extrapolate to large scales paving a way around this issue. Good active learning strategies will be essential to make this work for larger systems. Luckily, a lot has been developed for training on DFT data already.
 
 # Try it yourself!
 You have to install the Python dependencies first. I recommend creating a new Python environment for this but this is not necessary.
