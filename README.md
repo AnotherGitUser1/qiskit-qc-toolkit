@@ -67,4 +67,6 @@ MD trajectories of other molecules:
 
 ![OH MD trajectory](project_results/OH_MD.gif)
 
+![H2O MD trajectory](project_results/H2O_MD.gif)
+
 
