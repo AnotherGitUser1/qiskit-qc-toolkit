@@ -53,7 +53,7 @@ class QCSolver(Calculator):
         result = solver.solve(problem)
         E = result.total_energies[0] * 27.2114
 
-        # We are now calculating the forces with the central difference methods
+        # We are now calculating the forces with the central difference method
         # More sophisticated methods should be used for larger molecules but it will suffice here
         F = np.zeros((len(atoms.positions), 3))
         for i in range(len(atoms.positions)):
