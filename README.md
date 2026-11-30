@@ -26,3 +26,34 @@ Molecular dynamics is expensive in terms of computational power. Simulations wit
 It is actually quite difficult to spot the red QC reference below the green MLFF line since the agreement is excellent here. The MLFF drove the simulation and at each step a QC calculation was done for comparison. The hydrogen molecule is obviously a very simple system that is easy to fit but the concept seems promising. Current quantum computers struggle with large chemical systems. MLFFs can be trained on smaller systems and extrapolate to large scales paving a way around this issue. They also run very fast, too!
 
 # Try it yourself!
+You have to install the Python dependencies first. I recommend creating a new Python environment for this but this is not necessary.
+After downloading the repository use
+´´´
+pip install -r requirements.txt
+´´´
+in your console. This will take care of the dependencies.
+
+Go into the qiskit-qc-toolkit folder. You can execute the bond dissociation, geometry optimization, MD and MLFF test in an abitrary order if you like.
+
+Executing dissociation_curve.py will create the following files:
+dissociation.xyz (All structures along the defined bond lengths)
+H2_dissociation_QC.png (The graph showing the HF and QC bond dissociation curve)
+
+Executing the geo_opt.py will create:
+optimized.xyz (The optimized structure file)
+
+Executing MD.xyz will create:
+MD.xyz (The trajectory file)
+
+Executing the MD_QC_MLFF.py creates:
+MD.xyz (The MLFF drive trajectory file)
+MLFF_vs_QC.png (The graph that compares the energy of MLFF and QC across time)
+
+With this you went through all main functionalities!
+If you are willing to edit the scripts you can use your own input files for this to investigate other systems. The input parameters are all at the top of each script so they are easy to find.
+
+# Further examples
+Here are some more results using more challenging OER intermediates. These push the system harder but can be executed in a reasonable time on a strong consumer grade machine.
+
+
+
