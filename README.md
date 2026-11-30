@@ -41,13 +41,16 @@ dissociation.xyz (All structures along the defined bond lengths)
 
 H2_dissociation_QC.png (The graph showing the HF and QC bond dissociation curve)
 
+
 Executing the geo_opt.py will create:
 
 optimized.xyz (The optimized structure file)
 
+
 Executing MD.xyz will create:
 
 MD.xyz (The trajectory file)
+
 
 Executing the MD_QC_MLFF.py creates:
 
