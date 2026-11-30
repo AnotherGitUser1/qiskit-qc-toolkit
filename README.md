@@ -38,7 +38,7 @@ Go into the qiskit-qc-toolkit folder. You can execute the bond dissociation, geo
 Executing dissociation_curve.py will create the following files:
   
 dissociation.xyz (All structures along the defined bond lengths)  
-H2_dissociation_QC.png (The graph showing the HF and QC bond dissociation curve)  
+dissociation.png (The graph showing the HF and QC bond dissociation curve)  
   
   
 Executing the geo_opt.py will create:
