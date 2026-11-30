@@ -38,6 +38,7 @@ Go into the qiskit-qc-toolkit folder. You can execute the bond dissociation, geo
 Executing dissociation_curve.py will create the following files:
 
 dissociation.xyz (All structures along the defined bond lengths)
+
 H2_dissociation_QC.png (The graph showing the HF and QC bond dissociation curve)
 
 Executing the geo_opt.py will create:
@@ -51,6 +52,7 @@ MD.xyz (The trajectory file)
 Executing the MD_QC_MLFF.py creates:
 
 MD.xyz (The MLFF drive trajectory file)
+
 MLFF_vs_QC.png (The graph that compares the energy of MLFF and QC across time)
 
 With this you went through all main functionalities!
