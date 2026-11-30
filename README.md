@@ -6,7 +6,7 @@ Diatomic intermediates and products of the hydrogen evolution reaction (HER) and
 
 ![Bond dissociation curve of hydrogen](project_results/H2_dissociation_QC.png)
 
-The Hartree-Fock reference was plotted in green here for comparison. We get a nice and clean curve with the Qiskit Eigensolver (QC) while the green curve drifts at high distances which is very unnatural. This is an expected result. The Restricted Hartree Fock formalism forces both electron into the same spatial orbital which creates an incorrect description. The Qiskit result deals with this properly on the other hand.
+The Hartree-Fock reference was plotted in green here for comparison. We get a clean curve with the Qiskit Eigensolver (QC) while the green curve drifts at high distances which is very unnatural. This is an expected result. The Restricted Hartree Fock formalism forces both electron into the same spatial orbital which creates an incorrect description. The Qiskit result deals with this properly on the other hand.
 
 # Geometry optimization
 Finding ionic ground states is one of the most common tasks in computational chemistry and finding it requires repeatedly solving the electronic structure problem while optimizing atomic positions. If we wrap the QC solver into an optimization algorithm like the BFGS from ASE we can use Qiskit to optimize atomic structures instead of using classical methods like DFT, HF etc.
@@ -23,7 +23,7 @@ Molecular dynamics is expensive in terms of computational power. Simulations wit
 
 ![Comparison between Qiskit and MLFF energy predictions during MD](project_results/H2_MLFF_vs_QC.png)
 
-It is actually quite difficult to spot the red QC reference below the green MLFF line since the agreement is excellent here. The MLFF drove the simulation and at each step a QC calculation was done for comparison. The hydrogen molecule is obviously a very simple system that is easy to fit but the concept seems promising. Current quantum computers struggle with large chemical systems. MLFFs can be trained on smaller systems and extrapolate to large scales paving a way around this issue. They also run very fast, too! Good active learning strategies will be essential to make this work for larger systems. Luckily, a lot has been developed for training on DFT data already.
+It is actually quite difficult to spot the red QC reference below the green MLFF line since the agreement is excellent here. The MLFF drove the simulation and at each step a QC calculation was done for comparison. The hydrogen molecule is obviously a very simple system that is easy to fit but the concept seems promising. Current quantum computers struggle with large chemical systems. MLFFs can be trained on smaller systems and extrapolate to large scales paving a way around this issue. Good active learning strategies will be essential to make this work for larger systems. Luckily, a lot has been developed for training on DFT data already.
 
 # Try it yourself!
 You have to install the Python dependencies first. I recommend creating a new Python environment for this but this is not necessary.
