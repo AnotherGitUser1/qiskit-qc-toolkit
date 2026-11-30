@@ -46,7 +46,7 @@ Executing the geo_opt.py will create:
 optimized.xyz (The optimized structure file)
   
   
-Executing MD.xyz will create:
+Executing MD.py will create:
   
 MD.xyz (The trajectory file)
   
