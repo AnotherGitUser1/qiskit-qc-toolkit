@@ -61,7 +61,7 @@ With this you went through all main functionalities!
 If you are willing to edit the scripts you can use your own input files for this to investigate other systems. The input parameters are all at the top of each script so they are easy to find.
 
 # Further examples
-Here are some more results using more challenging OER intermediates. These push the system harder but can be executed in a reasonable time on a strong consumer grade machine.
+Here are some more results using more challenging OER intermediates and products. These push the system harder but can be executed in a reasonable time on a strong consumer grade machine.
 
 
 
