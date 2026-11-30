@@ -63,5 +63,8 @@ If you are willing to edit the scripts you can use your own input files for this
 # Further examples
 Here are some more results using more challenging OER intermediates and products. These push the system harder but can be executed in a reasonable time on a strong consumer grade machine.
 
+MD trajectories of other molecules:
+
+![OH MD trajectory](project_results/OH_MD.gif)
 
 
