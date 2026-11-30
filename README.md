@@ -28,9 +28,9 @@ It is actually quite difficult to spot the red QC reference below the green MLFF
 # Try it yourself!
 You have to install the Python dependencies first. I recommend creating a new Python environment for this but this is not necessary.
 After downloading the repository use
-´´´
+```
 pip install -r requirements.txt
-´´´
+```
 in your console. This will take care of the dependencies.
 
 Go into the qiskit-qc-toolkit folder. You can execute the bond dissociation, geometry optimization, MD and MLFF test in an abitrary order if you like.
